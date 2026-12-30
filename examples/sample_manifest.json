@@ -1,0 +1,16 @@
+{
+  "schema_version": "mouse_behavior_manifest_v1",
+  "samples": [
+    {
+      "sample_id": "uploaded_attack_example",
+      "directory": "input_sample",
+      "split": "audit_only",
+      "session_id": "WIN_20260821_14_24_14_Pro_recording",
+      "arena_id": "central_arena",
+      "annotation_end": "inclusive",
+      "label_granularity": "clip_presence",
+      "complete_group_annotation": false,
+      "individual_coverage": []
+    }
+  ]
+}

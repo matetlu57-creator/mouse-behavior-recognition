@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "cpu_threads": 2,
+  "batch_size": 8,
+  "epochs": 80,
+  "patience": 15,
+  "threshold": 0.5,
+  "data": {
+    "confidence_threshold": 0.2,
+    "feature_scale": 0.05,
+    "max_mice": 64,
+    "cache_in_memory": true
+  },
+  "time": {
+    "expected_fps": 30.0,
+    "fps_relative_tolerance": 0.05,
+    "context_frames": 61,
+    "anchor_batch_size": 16,
+    "window_batch_size": 512
+  },
+  "optimizer": {
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "task": "individual",
+  "model": {
+    "name": "tcn"
+  }
+}

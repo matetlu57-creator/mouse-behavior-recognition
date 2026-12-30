@@ -1,0 +1,61 @@
+{
+  "schema_version": "group_v1_summary_v1",
+  "train_dataset": {
+    "root": "F:\\人工数据集",
+    "resolution": "1920x1080",
+    "fps_nominal": "~30.01 Hz",
+    "samples_total": 413,
+    "positive_clips": {"aggregation": 19, "huddle": 74, "synchrony": 11, "dispersion": 35},
+    "positive_samples": {"aggregation": 19, "huddle": 88, "synchrony": 11, "dispersion": 35},
+    "negative_samples": 260,
+    "torso_px_median": 48.06
+  },
+  "val_dataset": {
+    "root": "F:\\启发式数据集",
+    "resolution": "1280x1024",
+    "fps_nominal": "30.0 Hz",
+    "samples_total": 821,
+    "positive_clips": {"aggregation": 187, "huddle": 39, "synchrony": 11, "dispersion": 236},
+    "negative_samples": 348,
+    "torso_px_median": 40.83,
+    "session_overlap_with_train": 0
+  },
+  "colab_training": {
+    "spec": "gpu_t4",
+    "gpu_device": "Tesla T4",
+    "torch_version": "2.14.1+cu130",
+    "epochs": 45,
+    "batch_size": 32,
+    "residual_runtimes_after_cleanup": 0
+  },
+  "selected_model": {
+    "name": "mstcn_hyperpool",
+    "params": 202930,
+    "selection_criterion": "Highest 4-Fold Train-CV OOF Macro F1 (0.7699 tuned / 0.7730 argmax)",
+    "checkpoints": [
+      "runs/group_v1/mstcn_hyperpool/seed_0.pt",
+      "runs/group_v1/mstcn_hyperpool/seed_1.pt",
+      "runs/group_v1/mstcn_hyperpool/seed_2.pt"
+    ]
+  },
+  "cross_domain_subgroup_classification": {
+    "st_hypergraph_transformer": {"params": 307290, "cv_4fold_macro_f1_4": 0.7628, "val_argmax_macro_f1_4": 0.7451, "val_oof_thr_macro_f1_4": 0.6859, "val_pr_auc_4": 0.8792},
+    "mstcn_hyperpool": {"params": 202930, "cv_4fold_macro_f1_4": 0.7699, "val_argmax_macro_f1_4": 0.8136, "val_oof_thr_macro_f1_4": 0.8080, "val_pr_auc_4": 0.8835},
+    "skeletr_long_window": {"params": 357780, "cv_4fold_macro_f1_4": 0.7236, "val_argmax_macro_f1_4": 0.8007, "val_oof_thr_macro_f1_4": 0.7954, "val_pr_auc_4": 0.9134},
+    "ensemble_hypergraph_mstcn": {"weights": {"st": 0.65, "mstcn": 0.35}, "cv_4fold_macro_f1_4": 0.7708, "val_argmax_macro_f1_4": 0.7568, "val_oof_thr_macro_f1_4": 0.7188, "val_pr_auc_4": 0.8900}
+  },
+  "end_to_end_blind_video_eval": {
+    "positive_clips": 473,
+    "negative_clips": 99,
+    "macro_proposal_recall_jac05": 0.9878,
+    "strict_rules_macro_event_f1": 0.4336,
+    "raw_model_macro_event_f1": 0.4254,
+    "per_class_strict": {
+      "aggregation": {"prop_rec": 0.9893, "precision": 0.4649, "recall": 0.6738, "f1": 0.5502, "mean_jaccard": 0.9425, "boundary_err_s": 0.012},
+      "huddle": {"prop_rec": 1.0, "precision": 0.3204, "recall": 0.8462, "f1": 0.4648, "mean_jaccard": 0.9697, "boundary_err_s": 0.039},
+      "synchrony": {"prop_rec": 1.0, "precision": 0.0336, "recall": 0.7273, "f1": 0.0643, "mean_jaccard": 0.8438, "boundary_err_s": 0.01},
+      "dispersion": {"prop_rec": 0.9619, "precision": 0.5979, "recall": 0.7246, "f1": 0.6552, "mean_jaccard": 0.8162, "boundary_err_s": 0.615}
+    }
+  },
+  "pytest": {"passed": 145, "failed": 0, "duration_s": 21.82}
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": "group_v2_summary_v2",
+  "feature_dims": {
+    "v1": {"node": 18, "edge": 11, "hyper": 22},
+    "v2": {"node": 21, "edge": 14, "hyper": 30}
+  },
+  "train_dataset": {
+    "root": "F:\\人工数据集",
+    "resolution": "1920x1080",
+    "fps_nominal": "~30.01 Hz",
+    "positive_clips": {"aggregation": 19, "huddle": 74, "synchrony": 11, "dispersion": 35},
+    "positive_samples": {"aggregation": 19, "huddle": 88, "synchrony": 11, "dispersion": 35},
+    "v1_samples_total": 413,
+    "v1_negative_samples": 260,
+    "v2_samples_total": 535,
+    "v2_negative_samples": 382,
+    "v2_clean_negative_samples": 160,
+    "v2_hard_negative_samples": 222,
+    "v2_hard_negative_breakdown": {
+      "stage1_nontarget": 180,
+      "dispersal_subwindow": 2,
+      "corrupted_members": 40
+    },
+    "sessions_count": 13,
+    "torso_px_median": 48.06
+  },
+  "val_dataset": {
+    "root": "F:\\启发式数据集",
+    "resolution": "1280x1024",
+    "fps_nominal": "30.0 Hz",
+    "samples_total": 821,
+    "positive_clips": {"aggregation": 187, "huddle": 39, "synchrony": 11, "dispersion": 236},
+    "negative_samples": 348,
+    "sessions": [
+      "session_20261110_145103_218",
+      "session_20261110_155543_239",
+      "session_20261110_161406_477"
+    ],
+    "torso_px_median": 40.83,
+    "session_overlap_with_train": 0,
+    "clip_id_overlap_with_train": 0,
+    "exact_parity_with_v1_val": true
+  },
+  "colab_training": {
+    "spec": "gpu_t4",
+    "epochs": 50,
+    "batch_size": 32,
+    "dim": 64,
+    "residual_runtimes_after_cleanup": 0
+  },
+  "selected_model": {
+    "name": "mstcn_hyperpool",
+    "params": 203730,
+    "selection_criterion": "Highest single-model 4-Fold Train-CV OOF Macro PR-AUC (0.7422) and Macro F1 (0.7211)",
+    "oof_calibration": {"temperature": 0.65, "prior_alpha": 0.0, "oof_nll_raw": 0.4607, "oof_nll_calibrated": 0.4227},
+    "oof_thresholds": [0.375, 0.55, 0.625, 0.7],
+    "checkpoints": [
+      "runs/group_v2/mstcn_hyperpool/seed_0.pt",
+      "runs/group_v2/mstcn_hyperpool/seed_1.pt",
+      "runs/group_v2/mstcn_hyperpool/seed_2.pt"
+    ],
+    "top_train_cv_ensemble": {
+      "weights": {"st_hypergraph_transformer": 0.65, "mstcn_hyperpool": 0.35},
+      "cv_oof_macro_f1_4": 0.7281,
+      "oof_thresholds": [0.5, 0.65, 0.425, 0.55]
+    }
+  },
+  "cross_domain_subgroup_classification_v1_vs_v2": {
+    "st_hypergraph_transformer": {
+      "v1": {"params": 307290, "cv_oof_acc": 0.9322, "cv_oof_macro_f1_4": 0.7628, "cv_oof_pr_auc_4": 0.6951, "val_raw_macro_f1_4": 0.7451, "val_oof_thr_macro_f1_4": 0.6859, "val_pr_auc_4": 0.8792},
+      "v2": {"params": 308570, "cv_oof_acc": 0.9065, "cv_oof_macro_f1_4": 0.7117, "cv_oof_pr_auc_4": 0.6595, "val_raw_macro_f1_4": 0.6509, "val_cal_macro_f1_4": 0.6498, "val_oof_thr_macro_f1_4": 0.6493, "val_cal_pr_auc_4": 0.8394}
+    },
+    "mstcn_hyperpool": {
+      "v1": {"params": 202930, "cv_oof_acc": 0.9249, "cv_oof_macro_f1_4": 0.7699, "cv_oof_pr_auc_4": 0.7385, "val_raw_macro_f1_4": 0.8136, "val_oof_thr_macro_f1_4": 0.8080, "val_pr_auc_4": 0.8835},
+      "v2": {"params": 203730, "cv_oof_acc": 0.8804, "cv_oof_macro_f1_4": 0.7211, "cv_oof_pr_auc_4": 0.7422, "val_raw_macro_f1_4": 0.7009, "val_cal_macro_f1_4": 0.7190, "val_oof_thr_macro_f1_4": 0.7114, "val_cal_pr_auc_4": 0.8606}
+    },
+    "skeletr_long_window": {
+      "v1": {"params": 357780, "cv_oof_acc": 0.9225, "cv_oof_macro_f1_4": 0.7236, "cv_oof_pr_auc_4": 0.7481, "val_raw_macro_f1_4": 0.8007, "val_oof_thr_macro_f1_4": 0.7954, "val_pr_auc_4": 0.9134},
+      "v2": {"params": 359060, "cv_oof_acc": 0.8804, "cv_oof_macro_f1_4": 0.6998, "cv_oof_pr_auc_4": 0.6432, "val_raw_macro_f1_4": 0.6884, "val_cal_macro_f1_4": 0.6963, "val_oof_thr_macro_f1_4": 0.6508, "val_cal_pr_auc_4": 0.8779}
+    },
+    "ensemble_hypergraph_mstcn": {
+      "weights": {"st_hypergraph_transformer": 0.65, "mstcn_hyperpool": 0.35},
+      "v1": {"cv_oof_macro_f1_4": 0.7708, "val_raw_macro_f1_4": 0.7568, "val_oof_thr_macro_f1_4": 0.7188, "val_pr_auc_4": 0.8900},
+      "v2": {"cv_oof_acc": 0.9047, "cv_oof_macro_f1_4": 0.7281, "cv_oof_pr_auc_4": 0.6889, "val_raw_macro_f1_4": 0.6715, "val_oof_thr_macro_f1_4": 0.6583, "val_pr_auc_4": 0.8532}
+    },
+    "mstcn_hyperpool_v2_external_val_per_class": {
+      "none": {"support": 348, "oof_thr": {"precision": 0.6758, "recall": 0.9943, "f1": 0.8047, "pr_auc": 0.9549}, "cal_argmax": {"precision": 0.6976, "recall": 0.9943, "f1": 0.8199}},
+      "aggregation": {"support": 187, "oof_thr": {"precision": 0.9811, "recall": 0.5561, "f1": 0.7099, "pr_auc": 0.9606}, "cal_argmax": {"precision": 0.9806, "recall": 0.5401, "f1": 0.6966}},
+      "huddle": {"support": 39, "oof_thr": {"precision": 0.9688, "recall": 0.7949, "f1": 0.8732, "pr_auc": 0.9459}, "cal_argmax": {"precision": 0.9697, "recall": 0.8205, "f1": 0.8889}},
+      "synchrony": {"support": 11, "oof_thr": {"precision": 0.4545, "recall": 0.4545, "f1": 0.4545, "pr_auc": 0.5660}, "cal_argmax": {"precision": 0.3750, "recall": 0.5455, "f1": 0.4444}},
+      "dispersion": {"support": 236, "oof_thr": {"precision": 1.0000, "recall": 0.6780, "f1": 0.8081, "pr_auc": 0.9698}, "cal_argmax": {"precision": 1.0000, "recall": 0.7331, "f1": 0.8460}}
+    }
+  },
+  "end_to_end_blind_video_eval": {
+    "positive_clips": 473,
+    "negative_clips": 99,
+    "v1_mstcn_strict": {
+      "macro_proposal_recall_jac05": 0.9878,
+      "macro_event_f1": 0.4336,
+      "raw_model_macro_event_f1": 0.4254,
+      "micro_precision": 0.3764,
+      "micro_recall": 0.7146,
+      "micro_f1": 0.4931,
+      "total_tp": 338,
+      "total_fp": 560,
+      "total_fn": 135,
+      "per_class": {
+        "aggregation": {"prop_rec": 0.9893, "tp": 126, "fp": 145, "fn": 61, "precision": 0.4649, "recall": 0.6738, "f1": 0.5502, "mean_jaccard": 0.9425, "boundary_err_s": 0.012},
+        "huddle": {"prop_rec": 1.0, "tp": 33, "fp": 70, "fn": 6, "precision": 0.3204, "recall": 0.8462, "f1": 0.4648, "mean_jaccard": 0.9697, "boundary_err_s": 0.039},
+        "synchrony": {"prop_rec": 1.0, "tp": 8, "fp": 230, "fn": 3, "precision": 0.0336, "recall": 0.7273, "f1": 0.0643, "mean_jaccard": 0.8438, "boundary_err_s": 0.010},
+        "dispersion": {"prop_rec": 0.9619, "tp": 171, "fp": 115, "fn": 65, "precision": 0.5979, "recall": 0.7246, "f1": 0.6552, "mean_jaccard": 0.8162, "boundary_err_s": 0.615}
+      }
+    },
+    "v2_2_run_a_mstcn_strict": {
+      "proposals_per_clip": {"median": 3.0, "mean": 7.57, "p90": 20.9, "max": 77},
+      "macro_proposal_recall_jac05": 0.9685,
+      "macro_event_f1": 0.4955,
+      "raw_model_macro_event_f1": 0.4816,
+      "micro_precision": 0.6453,
+      "micro_recall": 0.5539,
+      "micro_f1": 0.5961,
+      "total_tp": 262,
+      "total_fp": 144,
+      "total_fn": 211,
+      "fp_breakdown_totals": {"disjoint_background": 108, "wrong_cls_on_gt": 26, "same_cls_dup": 8, "neg_clip_fp": 2},
+      "per_class": {
+        "aggregation": {"prop_rec": 0.9947, "tp": 94, "fp": 45, "fn": 93, "precision": 0.6763, "recall": 0.5027, "f1": 0.5767, "mean_jaccard": 0.9590, "boundary_err_s": 0.011, "fp_breakdown": {"disjoint_background": 31, "wrong_cls_on_gt": 13, "same_cls_dup": 0, "neg_clip_fp": 1}},
+        "huddle": {"prop_rec": 1.0, "tp": 29, "fp": 22, "fn": 10, "precision": 0.5686, "recall": 0.7436, "f1": 0.6444, "mean_jaccard": 0.9828, "boundary_err_s": 0.009, "fp_breakdown": {"disjoint_background": 21, "wrong_cls_on_gt": 1, "same_cls_dup": 0, "neg_clip_fp": 0}},
+        "synchrony": {"prop_rec": 0.9091, "tp": 2, "fp": 19, "fn": 9, "precision": 0.0952, "recall": 0.1818, "f1": 0.1250, "mean_jaccard": 0.8750, "boundary_err_s": 0.017, "fp_breakdown": {"disjoint_background": 7, "wrong_cls_on_gt": 12, "same_cls_dup": 0, "neg_clip_fp": 0}},
+        "dispersion": {"prop_rec": 0.9703, "tp": 137, "fp": 58, "fn": 99, "precision": 0.7026, "recall": 0.5805, "f1": 0.6357, "mean_jaccard": 0.8639, "boundary_err_s": 0.101, "fp_breakdown": {"disjoint_background": 49, "wrong_cls_on_gt": 0, "same_cls_dup": 8, "neg_clip_fp": 1}}
+      }
+    },
+    "v2_2_run_a_mstcn_annotated_focused": {
+      "macro_event_f1": 0.5898,
+      "micro_precision": 0.8851,
+      "micro_recall": 0.5539,
+      "micro_f1": 0.6814,
+      "total_tp": 262,
+      "total_fp": 34,
+      "total_fn": 211,
+      "fp_breakdown_totals": {"wrong_cls_on_gt": 26, "same_cls_dup": 8},
+      "per_class": {
+        "aggregation": {"precision": 0.8785, "recall": 0.5027, "f1": 0.6395, "fp": 13},
+        "huddle": {"precision": 0.9667, "recall": 0.7436, "f1": 0.8406, "fp": 1},
+        "synchrony": {"precision": 0.1429, "recall": 0.1818, "f1": 0.1600, "fp": 12},
+        "dispersion": {"precision": 0.9448, "recall": 0.5805, "f1": 0.7192, "fp": 8}
+      }
+    },
+    "v2_2_run_b_ensemble_strict": {
+      "weights": {"st_hypergraph_transformer": 0.65, "mstcn_hyperpool": 0.35},
+      "thresholds": {"aggregation": 0.5, "huddle": 0.65, "synchrony": 0.425, "dispersion": 0.55},
+      "macro_proposal_recall_jac05": 0.9685,
+      "macro_event_f1": 0.5014,
+      "raw_model_macro_event_f1": 0.4802,
+      "micro_precision": 0.6573,
+      "micro_recall": 0.5433,
+      "micro_f1": 0.5949,
+      "total_tp": 257,
+      "total_fp": 134,
+      "total_fn": 216,
+      "fp_breakdown_totals": {"disjoint_background": 105, "wrong_cls_on_gt": 22, "same_cls_dup": 4, "neg_clip_fp": 3},
+      "per_class": {
+        "aggregation": {"tp": 80, "fp": 27, "fn": 107, "precision": 0.7477, "recall": 0.4278, "f1": 0.5442, "mean_jaccard": 0.9725, "boundary_err_s": 0.011, "fp_breakdown": {"disjoint_background": 18, "wrong_cls_on_gt": 8, "same_cls_dup": 0, "neg_clip_fp": 1}},
+        "huddle": {"tp": 29, "fp": 22, "fn": 10, "precision": 0.5686, "recall": 0.7436, "f1": 0.6444, "mean_jaccard": 0.9828, "boundary_err_s": 0.008, "fp_breakdown": {"disjoint_background": 21, "wrong_cls_on_gt": 1, "same_cls_dup": 0, "neg_clip_fp": 0}},
+        "synchrony": {"tp": 3, "fp": 23, "fn": 8, "precision": 0.1154, "recall": 0.2727, "f1": 0.1622, "mean_jaccard": 0.9167, "boundary_err_s": 0.017, "fp_breakdown": {"disjoint_background": 11, "wrong_cls_on_gt": 12, "same_cls_dup": 0, "neg_clip_fp": 0}},
+        "dispersion": {"tp": 145, "fp": 62, "fn": 91, "precision": 0.7005, "recall": 0.6144, "f1": 0.6546, "mean_jaccard": 0.8592, "boundary_err_s": 0.135, "fp_breakdown": {"disjoint_background": 55, "wrong_cls_on_gt": 1, "same_cls_dup": 4, "neg_clip_fp": 2}}
+      }
+    },
+    "v2_2_run_b_ensemble_annotated_focused": {
+      "macro_event_f1": 0.6011,
+      "micro_precision": 0.9081,
+      "micro_recall": 0.5433,
+      "micro_f1": 0.6799,
+      "total_tp": 257,
+      "total_fp": 26,
+      "total_fn": 216,
+      "fp_breakdown_totals": {"wrong_cls_on_gt": 22, "same_cls_dup": 4},
+      "per_class": {
+        "aggregation": {"precision": 0.9091, "recall": 0.4278, "f1": 0.5818, "fp": 8},
+        "huddle": {"precision": 0.9667, "recall": 0.7436, "f1": 0.8406, "fp": 1},
+        "synchrony": {"precision": 0.2000, "recall": 0.2727, "f1": 0.2308, "fp": 12},
+        "dispersion": {"precision": 0.9667, "recall": 0.6144, "f1": 0.7513, "fp": 5}
+      }
+    },
+    "v2_2_run_c_blend90_strict": {
+      "weights": {"mstcn_hyperpool": 0.90, "st_hypergraph_transformer": 0.10},
+      "thresholds": {"aggregation": 0.375, "huddle": 0.55, "synchrony": 0.675, "dispersion": 0.70},
+      "macro_proposal_recall_jac05": 0.9685,
+      "macro_event_f1": 0.4935,
+      "raw_model_macro_event_f1": 0.4827,
+      "micro_precision": 0.6482,
+      "micro_recall": 0.5455,
+      "micro_f1": 0.5924,
+      "total_tp": 258,
+      "total_fp": 140,
+      "total_fn": 215,
+      "fp_breakdown_totals": {"disjoint_background": 105, "wrong_cls_on_gt": 26, "same_cls_dup": 7, "neg_clip_fp": 2},
+      "per_class": {
+        "aggregation": {"tp": 93, "fp": 44, "fn": 94, "precision": 0.6788, "recall": 0.4973, "f1": 0.5741, "mean_jaccard": 0.9586, "boundary_err_s": 0.011},
+        "huddle": {"tp": 29, "fp": 22, "fn": 10, "precision": 0.5686, "recall": 0.7436, "f1": 0.6444, "mean_jaccard": 0.9828, "boundary_err_s": 0.009},
+        "synchrony": {"tp": 2, "fp": 19, "fn": 9, "precision": 0.0952, "recall": 0.1818, "f1": 0.1250, "mean_jaccard": 0.8750, "boundary_err_s": 0.017},
+        "dispersion": {"tp": 134, "fp": 55, "fn": 102, "precision": 0.7090, "recall": 0.5678, "f1": 0.6306, "mean_jaccard": 0.8628, "boundary_err_s": 0.058}
+      }
+    },
+    "v2_2_run_c_blend90_annotated_focused": {
+      "macro_event_f1": 0.5866,
+      "micro_precision": 0.8866,
+      "micro_recall": 0.5455,
+      "micro_f1": 0.6754,
+      "total_tp": 258,
+      "total_fp": 33,
+      "total_fn": 215,
+      "per_class": {
+        "aggregation": {"precision": 0.8774, "recall": 0.4973, "f1": 0.6348, "fp": 13},
+        "huddle": {"precision": 0.9667, "recall": 0.7436, "f1": 0.8406, "fp": 1},
+        "synchrony": {"precision": 0.1429, "recall": 0.1818, "f1": 0.1600, "fp": 12},
+        "dispersion": {"precision": 0.9504, "recall": 0.5678, "f1": 0.7109, "fp": 7}
+      }
+    }
+  },
+  "structural_data_ceilings": {
+    "synchrony_low_support": {
+      "train_positive_clips": 11,
+      "val_positive_clips": 11,
+      "val_total_clips_evaluated": 572,
+      "val_base_rate": 0.0192,
+      "note": "With only 11 positive Group locomotion clips in Train and 11 in Val (<2% prevalence), standalone calibration hits an information ceiling until ~30-50 additional Group locomotion training clips are collected."
+    },
+    "single_annotation_multi_mouse_background_ceiling": {
+      "disjoint_background_fps": {"run_a_mstcn": 108, "run_b_ensemble": 105, "run_c_blend90": 105},
+      "wrong_cls_on_gt_fps": {"run_a_mstcn": 26, "run_b_ensemble": 22, "run_c_blend90": 26},
+      "note": "In 8-9 mouse Heuristic clips only 1 target subgroup is annotated; 75-78% of remaining strict FPs are unannotated background mouse subgroups, whereas annotated-focused Micro Precision reaches 88.51%-90.81%."
+    }
+  },
+  "pytest": {"passed": 150, "failed": 0, "skipped": 0, "duration_s": 16.66}
+}

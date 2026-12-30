@@ -1,0 +1,297 @@
+{
+  "schema_version": "group_v3_summary_v1",
+  "behavior_names": [
+    "none",
+    "Social clustering",
+    "Huddling",
+    "Group locomotion",
+    "Dispersal"
+  ],
+  "architecture": {
+    "feature_dims": {
+      "v1": {"node": 18, "edge": 11, "hyper": 22},
+      "v2": {"node": 21, "edge": 14, "hyper": 30},
+      "v3": {"node": 24, "edge": 15, "hyper": 34, "tabular_physics": 42}
+    },
+    "phase": "Phase 1 (7-Keypoint Saturated SE(2)-Invariant ST-HyperGraphV3 + MSTCNHyperPoolV3 + MonotonicPhysicsGBDT + PerBehaviorOvRFusion + Inference RegionOccupancyTracker)",
+    "phase2_status": "Deferred (not activated in Phase 1; sparse local-ROI visual verifier evaluated in recommendation section)"
+  },
+  "datasets": {
+    "train": {
+      "root": "F:\\人工数据集",
+      "resolution": "1920x1080",
+      "fps_nominal": "~30.01 Hz",
+      "sessions_count": 13,
+      "positive_clips": {
+        "Social clustering": 23,
+        "Huddling": 74,
+        "Group locomotion": 11,
+        "Dispersal": 35
+      },
+      "supervised_samples_total": 537,
+      "positive_samples": {
+        "Social clustering": 23,
+        "Huddling": 88,
+        "Group locomotion": 11,
+        "Dispersal": 35
+      },
+      "negative_samples_total": 380,
+      "hard_negative_samples": 220,
+      "hard_negative_breakdown": {
+        "stage1_nontarget": 180,
+        "corrupted_members": 40
+      },
+      "ssl_unlabeled_samples": 674,
+      "missing_endpoint_negatives": 0,
+      "rejected_same_source_pos": 96,
+      "torso_px_median": 48.0
+    },
+    "val": {
+      "root": "F:\\启发式数据集",
+      "resolution": "1280x1024",
+      "fps_nominal": "30.0 Hz",
+      "sessions_count": 3,
+      "sessions": [
+        "session_20261110_145103_218",
+        "session_20261110_155543_239",
+        "session_20261110_161406_477"
+      ],
+      "samples_total": 821,
+      "positive_clips": {
+        "Social clustering": 187,
+        "Huddling": 39,
+        "Group locomotion": 11,
+        "Dispersal": 236
+      },
+      "negative_samples": 348,
+      "negative_video_folders": 99,
+      "negative_video_eligible": 19,
+      "torso_px_median": 40.83,
+      "session_overlap_with_train": 0,
+      "clip_id_overlap_with_train": 0,
+      "val_parity_with_v2": true
+    }
+  },
+  "colab_training": {
+    "runtime_spec": "gpu_l4",
+    "gpu_device": "NVIDIA L4",
+    "torch_version": "2.14.1+cu130",
+    "epochs": 55,
+    "ssl_epochs": 12,
+    "batch_size": 32,
+    "n_seeds": 3,
+    "elapsed_s": 2205.1,
+    "val_sent_to_cloud": false,
+    "residual_runtimes_after_cleanup": 0
+  },
+  "train_4fold_oof_metrics": {
+    "st_hypergraph_v3": {"accuracy": 0.9106, "macro_f1_4pos": 0.7093, "macro_pr_auc_4pos": 0.72},
+    "mstcn_hyperpool_v3": {"accuracy": 0.9218, "macro_f1_4pos": 0.7202, "macro_pr_auc_4pos": 0.7288},
+    "monotonic_physics_gbdt": {"accuracy": 0.9423, "macro_f1_4pos": 0.7323, "macro_pr_auc_4pos": 0.8193},
+    "per_behavior_fusion": {
+      "accuracy": 0.9609,
+      "macro_f1_4pos": 0.8243,
+      "macro_pr_auc_4pos": 0.8267,
+      "per_class": {
+        "none": {"precision": 0.9642, "recall": 0.9921, "f1": 0.9780, "support": 380, "pr_auc": 0.9939},
+        "Social clustering": {"precision": 0.7500, "recall": 0.5217, "f1": 0.6154, "support": 23, "pr_auc": 0.7094},
+        "Huddling": {"precision": 0.9886, "recall": 0.9886, "f1": 0.9886, "support": 88, "pr_auc": 0.9999},
+        "Group locomotion": {"precision": 0.8750, "recall": 0.6364, "f1": 0.7368, "support": 11, "pr_auc": 0.6144},
+        "Dispersal": {"precision": 0.9706, "recall": 0.9429, "f1": 0.9565, "support": 35, "pr_auc": 0.9832}
+      }
+    }
+  },
+  "external_val_subgroup_classification_v1_v2_v3": {
+    "v1_mstcn": {
+      "accuracy": 0.8928,
+      "macro_f1_4pos": 0.8080,
+      "raw_macro_f1_4pos": 0.8136,
+      "macro_pr_auc_4pos": 0.8835
+    },
+    "v2_2_mstcn": {
+      "accuracy": 0.7868,
+      "macro_f1_4pos": 0.7114,
+      "cal_macro_f1_4pos": 0.7190,
+      "macro_pr_auc_4pos": 0.8606,
+      "per_class_cal": {
+        "Social clustering": {"precision": 0.9806, "recall": 0.5401, "f1": 0.6966, "pr_auc": 0.9606},
+        "Huddling": {"precision": 0.9697, "recall": 0.8205, "f1": 0.8889, "pr_auc": 0.9459},
+        "Group locomotion": {"precision": 0.3750, "recall": 0.5455, "f1": 0.4444, "pr_auc": 0.5660},
+        "Dispersal": {"precision": 1.0000, "recall": 0.7331, "f1": 0.8460, "pr_auc": 0.9698}
+      }
+    },
+    "v3_st_hypergraph": {
+      "accuracy": 0.9574,
+      "macro_f1_4pos": 0.8955,
+      "macro_pr_auc_4pos": 0.9372,
+      "per_class": {
+        "none": {"precision": 0.9520, "recall": 0.9684, "f1": 0.9601, "support": 348, "pr_auc": 0.9940},
+        "Social clustering": {"precision": 0.9941, "recall": 0.8984, "f1": 0.9438, "support": 187, "pr_auc": 0.9948},
+        "Huddling": {"precision": 0.9730, "recall": 0.9231, "f1": 0.9474, "support": 39, "pr_auc": 0.9482},
+        "Group locomotion": {"precision": 0.5500, "recall": 1.0000, "f1": 0.7097, "support": 11, "pr_auc": 0.8085},
+        "Dispersal": {"precision": 0.9710, "recall": 0.9915, "f1": 0.9811, "support": 236, "pr_auc": 0.9975}
+      }
+    },
+    "v3_mstcn_hyperpool": {
+      "accuracy": 0.9501,
+      "macro_f1_4pos": 0.8892,
+      "macro_pr_auc_4pos": 0.8902,
+      "per_class": {
+        "none": {"precision": 0.9387, "recall": 0.9684, "f1": 0.9533, "support": 348, "pr_auc": 0.9897},
+        "Social clustering": {"precision": 0.9882, "recall": 0.8930, "f1": 0.9382, "support": 187, "pr_auc": 0.9903},
+        "Huddling": {"precision": 0.9737, "recall": 0.9487, "f1": 0.9610, "support": 39, "pr_auc": 0.9534},
+        "Group locomotion": {"precision": 0.5238, "recall": 1.0000, "f1": 0.6875, "support": 11, "pr_auc": 0.6199},
+        "Dispersal": {"precision": 0.9744, "recall": 0.9661, "f1": 0.9702, "support": 236, "pr_auc": 0.9973}
+      }
+    },
+    "v3_monotonic_physics_gbdt": {
+      "accuracy": 0.9476,
+      "macro_f1_4pos": 0.9002,
+      "macro_pr_auc_4pos": 0.9049,
+      "per_class": {
+        "none": {"precision": 0.9072, "recall": 0.9828, "f1": 0.9434, "support": 348, "pr_auc": 0.9868},
+        "Social clustering": {"precision": 1.0000, "recall": 0.8984, "f1": 0.9465, "support": 187, "pr_auc": 0.9952},
+        "Huddling": {"precision": 1.0000, "recall": 0.8974, "f1": 0.9459, "support": 39, "pr_auc": 0.9860},
+        "Group locomotion": {"precision": 0.6250, "recall": 0.9091, "f1": 0.7407, "support": 11, "pr_auc": 0.6411},
+        "Dispersal": {"precision": 0.9911, "recall": 0.9449, "f1": 0.9675, "support": 236, "pr_auc": 0.9971}
+      }
+    },
+    "v3_per_behavior_fusion": {
+      "accuracy": 0.9415,
+      "macro_f1_4pos": 0.8841,
+      "macro_pr_auc_4pos": 0.9720,
+      "per_class": {
+        "none": {"precision": 0.9062, "recall": 0.9713, "f1": 0.9376, "support": 348, "pr_auc": 0.9937},
+        "Social clustering": {"precision": 1.0000, "recall": 0.8663, "f1": 0.9284, "support": 187, "pr_auc": 0.9952},
+        "Huddling": {"precision": 1.0000, "recall": 0.8974, "f1": 0.9459, "support": 39, "pr_auc": 0.9535},
+        "Group locomotion": {"precision": 0.5556, "recall": 0.9091, "f1": 0.6897, "support": 11, "pr_auc": 0.9408},
+        "Dispersal": {"precision": 0.9785, "recall": 0.9661, "f1": 0.9723, "support": 236, "pr_auc": 0.9986}
+      }
+    }
+  },
+  "end_to_end_blind_video_eval": {
+    "v1_mstcn_strict": {
+      "macro_proposal_recall_jac05": 0.9878,
+      "macro_event_f1": 0.4336,
+      "micro_precision": 0.3764,
+      "micro_recall": 0.7146,
+      "micro_f1": 0.4931,
+      "tp": 338,
+      "fp": 560,
+      "fn": 135
+    },
+    "v2_2_mstcn_strict": {
+      "macro_proposal_recall_jac05": 0.9685,
+      "macro_event_f1": 0.4955,
+      "micro_precision": 0.6453,
+      "micro_recall": 0.5539,
+      "micro_f1": 0.5961,
+      "tp": 262,
+      "fp": 144,
+      "fn": 211
+    },
+    "v2_2_ensemble_strict": {
+      "macro_proposal_recall_jac05": 0.9685,
+      "macro_event_f1": 0.5014,
+      "micro_precision": 0.6573,
+      "micro_recall": 0.5433,
+      "micro_f1": 0.5949,
+      "tp": 257,
+      "fp": 134,
+      "fn": 216
+    },
+    "v2_2_mstcn_annotated_focused": {
+      "macro_event_f1": 0.5898,
+      "micro_precision": 0.8851,
+      "micro_recall": 0.5539,
+      "micro_f1": 0.6814
+    },
+    "v3_strict_with_id_recovery": {
+      "macro_proposal_recall_jac05": 0.9717,
+      "macro_event_f1": 0.6018,
+      "micro_precision": 0.5732,
+      "micro_recall": 0.7865,
+      "micro_f1": 0.6631,
+      "tp": 372,
+      "fp": 277,
+      "fn": 101,
+      "recovered_id_events": 110,
+      "fp_breakdown": {"disjoint_background": 208, "wrong_cls_on_gt": 32, "same_cls_dup": 28, "neg_clip_fp": 9},
+      "per_class": {
+        "Social clustering": {"tp": 148, "fp": 122, "fn": 39, "precision": 0.5481, "recall": 0.7914, "f1": 0.6477, "mean_member_jaccard": 0.9578, "mean_boundary_err_s": 0.032},
+        "Huddling": {"tp": 32, "fp": 24, "fn": 7, "precision": 0.5714, "recall": 0.8205, "f1": 0.6737, "mean_member_jaccard": 0.8484, "mean_boundary_err_s": 0.118},
+        "Group locomotion": {"tp": 8, "fp": 22, "fn": 3, "precision": 0.2667, "recall": 0.7273, "f1": 0.3902, "mean_member_jaccard": 0.9062, "mean_boundary_err_s": 0.173},
+        "Dispersal": {"tp": 184, "fp": 109, "fn": 52, "precision": 0.6280, "recall": 0.7797, "f1": 0.6957, "mean_member_jaccard": 0.7785, "mean_boundary_err_s": 0.314}
+      }
+    },
+    "v3_annotated_focused_with_id_recovery": {
+      "macro_event_f1": 0.7636,
+      "micro_precision": 0.8435,
+      "micro_recall": 0.7865,
+      "micro_f1": 0.8140,
+      "tp": 372,
+      "fp": 69,
+      "fn": 101,
+      "per_class": {
+        "Social clustering": {"precision": 0.8655, "recall": 0.7914, "f1": 0.8268, "fp": 23},
+        "Huddling": {"precision": 0.8649, "recall": 0.8205, "f1": 0.8421, "fp": 5},
+        "Group locomotion": {"precision": 0.4706, "recall": 0.7273, "f1": 0.5714, "fp": 9},
+        "Dispersal": {"precision": 0.8519, "recall": 0.7797, "f1": 0.8142, "fp": 32}
+      }
+    },
+    "v3_strict_no_id_recovery": {
+      "macro_event_f1": 0.5906,
+      "micro_precision": 0.5442,
+      "micro_recall": 0.8076,
+      "micro_f1": 0.6502,
+      "tp": 382,
+      "fp": 320,
+      "fn": 91
+    },
+    "v3_annotated_focused_no_id_recovery": {
+      "macro_event_f1": 0.7647,
+      "micro_precision": 0.8546,
+      "micro_recall": 0.8076,
+      "micro_f1": 0.8304,
+      "tp": 382,
+      "fp": 65,
+      "fn": 91
+    },
+    "v3_raw_no_rules": {
+      "macro_event_f1": 0.5892,
+      "micro_precision": 0.5620,
+      "micro_recall": 0.7949,
+      "micro_f1": 0.6585,
+      "tp": 376,
+      "fp": 293,
+      "fn": 97
+    }
+  },
+  "onnx_export": {
+    "opset": 17,
+    "st_hypergraph_v3": {
+      "onnx_path": "runs/group_v3/onnx/st_hypergraph_v3.onnx",
+      "onnx_bytes": 1407607,
+      "max_abs_diff": 1.1920928955078125e-07,
+      "ort_cpu_ms": {"bs1": 3.342, "bs8": 15.149, "bs32": 54.979},
+      "pytorch_cpu_ms": {"bs1": 21.761, "bs8": 41.552, "bs32": 62.029},
+      "pytorch_cuda_fp16_ms": {"bs1": 21.234, "bs8": 18.683, "bs32": 29.286}
+    },
+    "mstcn_hyperpool_v3": {
+      "onnx_path": "runs/group_v3/onnx/mstcn_hyperpool_v3.onnx",
+      "onnx_bytes": 967469,
+      "max_abs_diff": 2.384185791015625e-07,
+      "ort_cpu_ms": {"bs1": 1.511, "bs8": 5.151, "bs32": 13.262},
+      "pytorch_cpu_ms": {"bs1": 8.646, "bs8": 25.920, "bs32": 22.659},
+      "pytorch_cuda_fp16_ms": {"bs1": 12.908, "bs8": 17.091, "bs32": 15.635}
+    }
+  },
+  "sample_predictions": [
+    "runs/group_v3/sample_predictions/Social_clustering_clip-1499_000000-000108.json",
+    "runs/group_v3/sample_predictions/Social_clustering_clip-1499_000000-000108.mp4",
+    "runs/group_v3/sample_predictions/Huddling_huddle_sliding_00002613_00002876_3dc80a6848.json",
+    "runs/group_v3/sample_predictions/Huddling_huddle_sliding_00002613_00002876_3dc80a6848.mp4",
+    "runs/group_v3/sample_predictions/Huddling_clip-25278_000000-000129.json",
+    "runs/group_v3/sample_predictions/Huddling_clip-25278_000000-000129.mp4"
+  ]
+}

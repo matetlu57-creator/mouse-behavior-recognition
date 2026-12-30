@@ -1,0 +1,79 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Secrets & local env
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+
+# Model weights, caches, and large binary archives (hosted via GitHub Releases)
+runs/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.pkl
+*.zip
+*.tar
+*.tar.gz
+*.tar.xz
+*.gz
+*.xz
+*.mp4
+*.avi
+*.mov
+
+# Keep only V6 audit overrides JSON inside reviews/ for reproducible V6 training
+reviews/*
+!reviews/v5_audit_206/
+reviews/v5_audit_206/*
+!reviews/v5_audit_206/v6_audit_overrides.json
+
+# Exclude local absolute-path manifests & heavy/temporary report artifacts
+manifests/
+reports/data_defect_examples/
+reports/cleaned_out_clips/
+reports/*.html
+reports/*.log
+reports/*.xml
+reports/*.png
+reports/dataset_manifest_*.json
+reports/group_v3_1_full_dossier.md
+reports/mouse_behavior_training_source_bundle.zip
+reports/group_v3_1_training_source.zip
+reports/individual_benchmark_summary.json
+reports/individual_total_2745_summary.json
+reports/individual_total_2745_v2_summary.json
+reports/individual_total_2745_v3_summary.json
+reports/dataset_split_audit.json
+reports/dataset_total_2745_split_audit.json
+reports/v5_audit_185_dataset_update_receipt.json
+reports/fn21_dataset_update_receipt.json
+reports/gl_under3s_cleanup_receipt.json
+reports/source_audit.json
+reports/inspect.json
+reports/smoke.json
+reports/validation.json
+FILE_MANIFEST.json
+
+# Keep lightweight example metadata (exclude raw video via *.mp4 above)

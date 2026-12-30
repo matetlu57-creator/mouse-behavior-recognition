@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "clip": {
+    "filename": "clip.mp4",
+    "fps": 29.967457227456368,
+    "width": 1920,
+    "height": 1080,
+    "frame_count": 38
+  },
+  "tracks": {
+    "frame_origin": 0,
+    "time_origin": 0.0,
+    "coordinate_system": "clip_pixels"
+  },
+  "pose": {
+    "keypoint_names": [
+      "nose",
+      "right_ear",
+      "left_ear",
+      "base_of_neck",
+      "left_hip",
+      "right_hip",
+      "base_of_tail"
+    ],
+    "skeleton_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ]
+    ]
+  },
+  "source": {
+    "video_filename": "WIN_20260821_14_24_14_Pro_part001.mp4",
+    "start_frame": 31844,
+    "end_frame": 31881,
+    "start_time": 1062.6193526631394,
+    "end_time": 1063.8873948500882,
+    "crop_region": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+    }
+  },
+  "provenance": {
+    "original_annotation": {
+      "behavior": "Attack",
+      "mouse_ids": [
+        1535,
+        1624
+      ],
+      "participants": [
+        {
+          "role_key": "role_fc6f3cf5442e4a72a3a5e2a81e0ba3ba",
+          "role_name": "Attacker",
+          "track_ids": [
+            1624
+          ]
+        },
+        {
+          "role_key": "role_61606a941c4d4052ad0ef39c31e736fa",
+          "role_name": "Attacked",
+          "track_ids": [
+            1535
+          ]
+        }
+      ],
+      "confidence": "certain",
+      "frame_range": {
+        "start": 0,
+        "end": 37
+      },
+      "time_range": {
+        "start": 0.0,
+        "end": 1.2680421869488536
+      }
+    },
+    "original_metadata_source": {
+      "video_filename": "WIN_20260821_14_24_14_Pro_part001.mp4",
+      "start_frame": 31844,
+      "end_frame": 31881,
+      "start_time": 1062.6193526631394,
+      "end_time": 1063.8873948500882,
+      "crop_region": {
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 1080
+      }
+    },
+    "original_metadata_provenance": null,
+    "source_sample_id": "Attack/Attack_WIN_20260821_14_24_14_Pro_part001_031844-031881",
+    "source_sha256": {
+      "clip.mp4": "153547bd1a30d643b01ad3ece53e08bfe962ff343299af46614f3e2971d9e237",
+      "annotation.json": "b80f5bb0d7b9e176682b983eefa2cb59e8dcb35e55a465fcb84310386e19404f",
+      "metadata.json": "f384357033f4ffd9672f69d3ed3ec0ed2814f4dae5a25d1b2eee31a235a5c250",
+      "tracks.json": "b925ef007c8eec3878f807eeed00742cb52323b85dafe1e40ef4b065abd5aedb"
+    },
+    "offsets": {
+      "source_clip_local_half_open": {
+        "start": 0,
+        "end": 38
+      },
+      "recording_absolute_inclusive": {
+        "start": 31844,
+        "end": 31881
+      }
+    },
+    "caller": {
+      "candidate": {
+        "status": "human_confirmed"
+      },
+      "manual_review": {
+        "review_id": "0aaaecb4454e028da01c5853",
+        "decision": {
+          "decision": "approved",
+          "behavior": "Attack",
+          "mouse_ids": [
+            1535,
+            1624
+          ],
+          "start_frame": 0,
+          "end_frame": 38,
+          "note": "",
+          "source_key": "f90e50c3ea9eb2cb",
+          "updated_at": "2026-10-07T18:17:10.086662+00:00"
+        }
+      },
+      "screen_manifest_sha256": "0b563a0b600bd42337ff0991c8c7e42f604f92e63ab9d6795ca4b49acd5d264a"
+    },
+    "video_encoding": "original video copied; encoding and audio retained",
+    "source_container_fps": 29.967457228206754
+  }
+}

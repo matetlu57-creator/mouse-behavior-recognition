@@ -1,0 +1,249 @@
+{
+  "schema_version": "group_v3_1_summary_v1",
+  "created_at": "2026-12-17T13:35:00+00:00",
+  "behavior_names": [
+    "none",
+    "Social clustering",
+    "Huddling",
+    "Group locomotion",
+    "Dispersal"
+  ],
+  "dataset_cleanup": {
+    "rule": "Group locomotion requires duration >= 3.0s",
+    "removed_clip_id": "Group locomotion_WIN_20260919_19_28_18_Pro_part001_006203-006265",
+    "removed_duration_s": 2.0991,
+    "removed_frames": 63,
+    "removed_fps": 30.013,
+    "archive_dir": "f:\\deeplearn mouse\\reports\\cleaned_out_clips\\group_locomotion_under_3s\\Group locomotion_WIN_20260919_19_28_18_Pro_part001_006203-006265",
+    "post_cleanup_counts": {
+      "人工数据集": {"total": 1519, "Group locomotion": 10},
+      "启发式数据集": {"total": 1649, "Group locomotion": 11},
+      "总数据集": {"total": 3168, "Group locomotion": 21}
+    },
+    "partition_identity_all_15_behaviors": true,
+    "all_manifests_match_disk": true,
+    "zero_under_3s_group_locomotion_remaining": true
+  },
+  "plan_a_and_b_upgrades": {
+    "plan_a_inference_calibration": [
+      "PerBehaviorFusionModel.decode_5class changed from ratio-to-threshold stealing (prob / thr) to calibrated-probability ranking among threshold-passing classes.",
+      "PerBehaviorFusionModel.fit_from_oof uses precision-weighted score (0.35*F1 + 0.65*F0.5) with recall floor 0.35, threshold sweep 0.55..0.85, and upward plateau tie-break on low-support classes (<20 OOF positives).",
+      "Group locomotion video gates tightened: duration_s >= 3.0, sep_ratio <= 1.30, delta_sep_cm <= 4.0, min_speed_bl_s >= 0.50, path_straightness >= 0.55.",
+      "Cross-class Dispersal subwindow NMS and calibrated-probability event ranking in decode_video_group_events_v3."
+    ],
+    "plan_b_clean_cache_and_hard_negs": [
+      "Rebuilt cache after removing 2.0991s Group locomotion outlier (Train GL clips 11 -> 10, all >= 3.23s).",
+      "Added 70 targeted hard negatives: 40 short_sync_under3s and 30 short_dispersing_subwin.",
+      "Total Train samples: 606 (Social clustering: 23, Huddling: 88, Group locomotion: 10, Dispersal: 35, none: 450); SSL: 675; External Val: 821 (0 session overlap, 0 clip overlap)."
+    ]
+  },
+  "colab_training": {
+    "runtime_spec": "gpu_t4",
+    "torch_version": "2.14.1+cu130",
+    "elapsed_s": 3880.6,
+    "epochs": 55,
+    "ssl_epochs": 12,
+    "batch_size": 32,
+    "n_seeds": 3,
+    "val_sent_to_cloud": false,
+    "residual_runtimes_after_cleanup": 0
+  },
+  "fusion_config_v3_1": {
+    "Social clustering": {"weights": [0.1, 0.45, 0.45], "temperature": 0.75, "threshold": 0.52, "oof_ap": 0.597},
+    "Huddling": {"weights": [0.2, 0.56, 0.24], "temperature": 0.55, "threshold": 0.82, "oof_ap": 0.9992},
+    "Group locomotion": {"weights": [0.1, 0.54, 0.36], "temperature": 0.65, "threshold": 0.75, "oof_ap": 0.533},
+    "Dispersal": {"weights": [0.1, 0.72, 0.18], "temperature": 0.55, "threshold": 0.74, "oof_ap": 0.9794}
+  },
+  "train_4fold_oof_metrics": {
+    "v3_n537_fusion": {
+      "accuracy": 0.9609,
+      "macro_f1_4pos": 0.8243,
+      "macro_pr_auc_4pos": 0.8267
+    },
+    "v3_1_n606": {
+      "st_hypergraph_v3": {"accuracy": 0.9158, "macro_f1_4pos": 0.6697, "macro_pr_auc_4pos": 0.6770},
+      "mstcn_hyperpool_v3": {"accuracy": 0.9323, "macro_f1_4pos": 0.6998, "macro_pr_auc_4pos": 0.7170},
+      "monotonic_physics_gbdt": {"accuracy": 0.9472, "macro_f1_4pos": 0.7323, "macro_pr_auc_4pos": 0.7513},
+      "per_behavior_fusion": {
+        "accuracy": 0.9653,
+        "macro_f1_4pos": 0.8027,
+        "macro_pr_auc_4pos": 0.7771,
+        "per_class": {
+          "none": {"precision": 0.9844, "recall": 0.9822, "f1": 0.9833, "support": 450, "pr_auc": 0.9909},
+          "Social clustering": {"precision": 0.7391, "recall": 0.7391, "f1": 0.7391, "support": 23, "pr_auc": 0.5970},
+          "Huddling": {"precision": 0.9362, "recall": 1.0000, "f1": 0.9670, "support": 88, "pr_auc": 0.9992},
+          "Group locomotion": {"precision": 0.8000, "recall": 0.4000, "f1": 0.5333, "support": 10, "pr_auc": 0.5330},
+          "Dispersal": {"precision": 0.9714, "recall": 0.9714, "f1": 0.9714, "support": 35, "pr_auc": 0.9794}
+        }
+      },
+      "per_behavior_fusion_gated": {
+        "accuracy": 0.9670,
+        "macro_f1_4pos": 0.8068,
+        "macro_pr_auc_4pos": 0.7771,
+        "per_class": {
+          "none": {"precision": 0.9844, "recall": 0.9844, "f1": 0.9844, "support": 450, "pr_auc": 0.9909},
+          "Social clustering": {"precision": 0.7727, "recall": 0.7391, "f1": 0.7556, "support": 23, "pr_auc": 0.5970},
+          "Huddling": {"precision": 0.9362, "recall": 1.0000, "f1": 0.9670, "support": 88, "pr_auc": 0.9992},
+          "Group locomotion": {"precision": 0.8000, "recall": 0.4000, "f1": 0.5333, "support": 10, "pr_auc": 0.5330},
+          "Dispersal": {"precision": 0.9714, "recall": 0.9714, "f1": 0.9714, "support": 35, "pr_auc": 0.9794}
+        }
+      }
+    }
+  },
+  "external_val_subgroup_n821": {
+    "v1_mstcn": {"accuracy": 0.8928, "macro_f1_4pos": 0.8080, "macro_pr_auc_4pos": 0.8835},
+    "v2_2_mstcn_cal": {
+      "accuracy": 0.7868,
+      "macro_f1_4pos": 0.7190,
+      "macro_pr_auc_4pos": 0.8606,
+      "per_class": {
+        "Social clustering": {"precision": 0.9806, "recall": 0.5401, "f1": 0.6966, "pr_auc": 0.9606},
+        "Huddling": {"precision": 0.9697, "recall": 0.8205, "f1": 0.8889, "pr_auc": 0.9459},
+        "Group locomotion": {"precision": 0.3750, "recall": 0.5455, "f1": 0.4444, "pr_auc": 0.5660},
+        "Dispersal": {"precision": 1.0000, "recall": 0.7331, "f1": 0.8460, "pr_auc": 0.9698}
+      }
+    },
+    "v3_per_behavior_fusion": {
+      "accuracy": 0.9415,
+      "macro_f1_4pos": 0.8841,
+      "macro_pr_auc_4pos": 0.9720,
+      "per_class": {
+        "none": {"precision": 0.9062, "recall": 0.9713, "f1": 0.9376, "support": 348, "pr_auc": 0.9937},
+        "Social clustering": {"precision": 1.0000, "recall": 0.8663, "f1": 0.9284, "support": 187, "pr_auc": 0.9952},
+        "Huddling": {"precision": 1.0000, "recall": 0.8974, "f1": 0.9459, "support": 39, "pr_auc": 0.9535},
+        "Group locomotion": {"precision": 0.5556, "recall": 0.9091, "f1": 0.6897, "support": 11, "pr_auc": 0.9408},
+        "Dispersal": {"precision": 0.9785, "recall": 0.9661, "f1": 0.9723, "support": 236, "pr_auc": 0.9986}
+      }
+    },
+    "v3_1_backbones": {
+      "st_hypergraph_v3": {"accuracy": 0.9525, "macro_f1_4pos": 0.8887, "macro_pr_auc_4pos": 0.9232},
+      "mstcn_hyperpool_v3": {"accuracy": 0.9415, "macro_f1_4pos": 0.8601, "macro_pr_auc_4pos": 0.9004},
+      "monotonic_physics_gbdt": {"accuracy": 0.9428, "macro_f1_4pos": 0.9074, "macro_pr_auc_4pos": 0.9618}
+    },
+    "v3_1_per_behavior_fusion": {
+      "accuracy": 0.9586,
+      "macro_f1_4pos": 0.9353,
+      "macro_pr_auc_4pos": 0.9595,
+      "per_class": {
+        "none": {"precision": 0.9247, "recall": 0.9885, "f1": 0.9556, "support": 348, "pr_auc": 0.9948},
+        "Social clustering": {"precision": 0.9942, "recall": 0.9091, "f1": 0.9497, "support": 187, "pr_auc": 0.9950},
+        "Huddling": {"precision": 1.0000, "recall": 0.9231, "f1": 0.9600, "support": 39, "pr_auc": 0.9527},
+        "Group locomotion": {"precision": 0.9000, "recall": 0.8182, "f1": 0.8571, "support": 11, "pr_auc": 0.8921},
+        "Dispersal": {"precision": 0.9828, "recall": 0.9661, "f1": 0.9744, "support": 236, "pr_auc": 0.9984}
+      }
+    },
+    "v3_1_per_behavior_fusion_gated": {
+      "accuracy": 0.9537,
+      "macro_f1_4pos": 0.9038,
+      "macro_pr_auc_4pos": 0.9595,
+      "per_class": {
+        "none": {"precision": 0.9149, "recall": 0.9885, "f1": 0.9503, "support": 348, "pr_auc": 0.9948},
+        "Social clustering": {"precision": 0.9941, "recall": 0.8984, "f1": 0.9438, "support": 187, "pr_auc": 0.9950},
+        "Huddling": {"precision": 1.0000, "recall": 0.9231, "f1": 0.9600, "support": 39, "pr_auc": 0.9527},
+        "Group locomotion": {"precision": 0.8750, "recall": 0.6364, "f1": 0.7368, "support": 11, "pr_auc": 0.8921},
+        "Dispersal": {"precision": 0.9828, "recall": 0.9661, "f1": 0.9744, "support": 236, "pr_auc": 0.9984}
+      }
+    }
+  },
+  "end_to_end_blind_video_eval": {
+    "v1_mstcn_strict": {"macro_proposal_recall_jac05": 0.9878, "macro_event_f1": 0.4336, "micro_precision": 0.3764, "micro_recall": 0.7146, "micro_f1": 0.4931, "tp": 338, "fp": 560, "fn": 135},
+    "v2_2_mstcn_strict": {"macro_proposal_recall_jac05": 0.9685, "macro_event_f1": 0.4955, "micro_precision": 0.6453, "micro_recall": 0.5539, "micro_f1": 0.5961, "tp": 262, "fp": 144, "fn": 211},
+    "v2_2_mstcn_focused": {"macro_event_f1": 0.5898, "micro_precision": 0.8851, "micro_recall": 0.5539, "micro_f1": 0.6814},
+    "v3_strict_with_id_recovery": {
+      "macro_proposal_recall_jac05": 0.9717,
+      "macro_event_f1": 0.6018,
+      "micro_precision": 0.5732,
+      "micro_recall": 0.7865,
+      "micro_f1": 0.6631,
+      "tp": 372,
+      "fp": 277,
+      "fn": 101,
+      "recovered_id_events": 110,
+      "per_class": {
+        "Social clustering": {"tp": 148, "fp": 122, "fn": 39, "precision": 0.5481, "recall": 0.7914, "f1": 0.6477},
+        "Huddling": {"tp": 32, "fp": 24, "fn": 7, "precision": 0.5714, "recall": 0.8205, "f1": 0.6737},
+        "Group locomotion": {"tp": 8, "fp": 22, "fn": 3, "precision": 0.2667, "recall": 0.7273, "f1": 0.3902},
+        "Dispersal": {"tp": 184, "fp": 109, "fn": 52, "precision": 0.6280, "recall": 0.7797, "f1": 0.6957}
+      }
+    },
+    "v3_focused_with_id_recovery": {
+      "macro_event_f1": 0.7636,
+      "micro_precision": 0.8435,
+      "micro_recall": 0.7865,
+      "micro_f1": 0.8140,
+      "per_class": {
+        "Social clustering": {"precision": 0.8655, "recall": 0.7914, "f1": 0.8268, "fp": 23},
+        "Huddling": {"precision": 0.8649, "recall": 0.8205, "f1": 0.8421, "fp": 5},
+        "Group locomotion": {"precision": 0.4706, "recall": 0.7273, "f1": 0.5714, "fp": 9},
+        "Dispersal": {"precision": 0.8519, "recall": 0.7797, "f1": 0.8142, "fp": 32}
+      }
+    },
+    "v3_1_strict_with_id_recovery": {
+      "macro_proposal_recall_jac05": 0.9717,
+      "macro_event_f1": 0.6024,
+      "micro_precision": 0.6029,
+      "micro_recall": 0.7928,
+      "micro_f1": 0.6849,
+      "tp": 375,
+      "fp": 247,
+      "fn": 98,
+      "recovered_id_events": 109,
+      "fp_breakdown_totals": {"disjoint_background": 192, "wrong_cls_on_gt": 19, "same_cls_dup": 27, "neg_clip_fp": 9},
+      "per_class": {
+        "Social clustering": {"tp": 153, "fp": 96, "fn": 34, "precision": 0.6145, "recall": 0.8182, "f1": 0.7018, "mean_member_jaccard": 0.9578, "mean_boundary_err_s": 0.031},
+        "Huddling": {"tp": 31, "fp": 26, "fn": 8, "precision": 0.5439, "recall": 0.7949, "f1": 0.6458, "mean_member_jaccard": 0.8726, "mean_boundary_err_s": 0.009},
+        "Group locomotion": {"tp": 6, "fp": 16, "fn": 5, "precision": 0.2727, "recall": 0.5455, "f1": 0.3636, "mean_member_jaccard": 0.9583, "mean_boundary_err_s": 0.075},
+        "Dispersal": {"tp": 185, "fp": 109, "fn": 51, "precision": 0.6293, "recall": 0.7839, "f1": 0.6981, "mean_member_jaccard": 0.7710, "mean_boundary_err_s": 0.324}
+      }
+    },
+    "v3_1_focused_with_id_recovery": {
+      "macro_event_f1": 0.7741,
+      "micro_precision": 0.8721,
+      "micro_recall": 0.7928,
+      "micro_f1": 0.8306,
+      "tp": 375,
+      "fp": 55,
+      "fn": 98,
+      "fp_breakdown_totals": {"wrong_cls_on_gt": 19, "same_cls_dup": 27, "neg_clip_fp": 9},
+      "per_class": {
+        "Social clustering": {"tp": 153, "fp": 15, "fn": 34, "precision": 0.9107, "recall": 0.8182, "f1": 0.8620},
+        "Huddling": {"tp": 31, "fp": 6, "fn": 8, "precision": 0.8378, "recall": 0.7949, "f1": 0.8158},
+        "Group locomotion": {"tp": 6, "fp": 3, "fn": 5, "precision": 0.6667, "recall": 0.5455, "f1": 0.6000},
+        "Dispersal": {"tp": 185, "fp": 31, "fn": 51, "precision": 0.8565, "recall": 0.7839, "f1": 0.8186}
+      }
+    },
+    "v3_1_strict_no_id_recovery": {"macro_event_f1": 0.5985, "micro_precision": 0.5789, "micro_recall": 0.8224, "micro_f1": 0.6795, "tp": 389, "fp": 283, "fn": 84},
+    "v3_1_focused_no_id_recovery": {"macro_event_f1": 0.7884, "micro_precision": 0.8922, "micro_recall": 0.8224, "micro_f1": 0.8559, "tp": 389, "fp": 47, "fn": 84},
+    "v3_1_raw_no_rules": {"macro_event_f1": 0.6099, "micro_precision": 0.6000, "micro_recall": 0.8055, "micro_f1": 0.6877, "tp": 381, "fp": 254, "fn": 92}
+  },
+  "onnx_export": {
+    "opset": 17,
+    "st_hypergraph_v3": {
+      "onnx_path": "runs/group_v3_1/onnx/st_hypergraph_v3.onnx",
+      "onnx_bytes": 1407607,
+      "max_abs_diff": 1.1920928955078125e-07,
+      "ort_cpu_ms": {"bs1": 3.343, "bs8": 18.097, "bs32": 61.101},
+      "pytorch_cpu_ms": {"bs1": 25.878, "bs8": 53.771, "bs32": 82.709},
+      "pytorch_cuda_fp16_ms": {"bs1": 20.166, "bs8": 22.997, "bs32": 20.158}
+    },
+    "mstcn_hyperpool_v3": {
+      "onnx_path": "runs/group_v3_1/onnx/mstcn_hyperpool_v3.onnx",
+      "onnx_bytes": 967469,
+      "max_abs_diff": 2.086162567138672e-07,
+      "ort_cpu_ms": {"bs1": 1.593, "bs8": 6.319, "bs32": 12.5},
+      "pytorch_cpu_ms": {"bs1": 9.831, "bs8": 27.926, "bs32": 23.163},
+      "pytorch_cuda_fp16_ms": {"bs1": 15.026, "bs8": 13.641, "bs32": 13.476}
+    },
+    "rtx_3070ti_3080_realtime_trtexec_fp16": [
+      "trtexec --onnx=runs/group_v3_1/onnx/st_hypergraph_v3.onnx --saveEngine=st_hypergraph_v3_fp16.engine --fp16 --minShapes=node_feats:1x3x20x24,edge_feats:1x3x3x20x15,hyper_feats:1x20x34,node_mask:1x3x20,time_mask:1x20,mouse_mask:1x3,duration_s:1 --optShapes=node_feats:8x4x70x24,edge_feats:8x4x4x70x15,hyper_feats:8x70x34,node_mask:8x4x70,time_mask:8x70,mouse_mask:8x4,duration_s:8 --maxShapes=node_feats:32x8x150x24,edge_feats:32x8x8x150x15,hyper_feats:32x150x34,node_mask:32x8x150,time_mask:32x150,mouse_mask:32x8,duration_s:32",
+      "trtexec --onnx=runs/group_v3_1/onnx/mstcn_hyperpool_v3.onnx --saveEngine=mstcn_hyperpool_v3_fp16.engine --fp16 --minShapes=node_feats:1x3x20x24,edge_feats:1x3x3x20x15,hyper_feats:1x20x34,node_mask:1x3x20,time_mask:1x20,mouse_mask:1x3,duration_s:1 --optShapes=node_feats:8x4x70x24,edge_feats:8x4x4x70x15,hyper_feats:8x70x34,node_mask:8x4x70,time_mask:8x70,mouse_mask:8x4,duration_s:8 --maxShapes=node_feats:32x8x150x24,edge_feats:32x8x8x150x15,hyper_feats:32x150x34,node_mask:32x8x150,time_mask:32x150,mouse_mask:32x8,duration_s:32"
+    ],
+    "a100_server_batch_command": "python scripts/predict_group_v3_video.py --model-dir runs/group_v3_1 --stats-json runs/group_v3_1/cache/train_physics_stats.json --device cuda --precision bf16 --compile --sample <clip_dir> --output pred.json"
+  },
+  "sample_predictions": [
+    "runs/group_v3_1/sample_predictions/Group_locomotion_clip-4339_000000-000133.json",
+    "runs/group_v3_1/sample_predictions/Group_locomotion_clip-4339_000000-000133.mp4",
+    "runs/group_v3_1/sample_predictions/Social_clustering_clip-1499_000000-000108.json",
+    "runs/group_v3_1/sample_predictions/Social_clustering_clip-1499_000000-000108.mp4"
+  ]
+}

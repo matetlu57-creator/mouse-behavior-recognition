@@ -1,0 +1,82 @@
+{
+  "seed": 42,
+  "cpu_threads": 4,
+  "batch_size": 16,
+  "epochs": 50,
+  "patience": 14,
+  "threshold": 0.5,
+  "selection_metric": "val_smooth_pr_f1",
+  "ema_decay": 0.99,
+  "data": {
+    "confidence_threshold": 0.2,
+    "feature_scale": 0.05,
+    "feature_version": "v3",
+    "max_mice": 64,
+    "train_crop_frames": 300,
+    "variable_crop_range": [48, 224],
+    "stitch_prob": 0.25,
+    "augment": {
+      "enabled": true,
+      "aug_prob": 0.75,
+      "speed_prob": 0.35,
+      "speed_range": [0.88, 1.12],
+      "mirror_prob": 0.5,
+      "scale_jitter_range": [0.90, 1.10],
+      "noise_std": 0.008,
+      "burst_drop_prob": 0.06,
+      "var_crop_prob": 0.50
+    }
+  },
+  "time": {
+    "expected_fps": 30.0,
+    "fps_relative_tolerance": 0.05,
+    "window_mode": "full_sequence"
+  },
+  "optimizer": {
+    "lr": 0.0012,
+    "weight_decay": 0.0005
+  },
+  "scheduler": {
+    "name": "cosine",
+    "warmup_epochs": 5,
+    "min_lr": 0.00001
+  },
+  "loss": {
+    "pos_weight_max": 1.12,
+    "gamma_neg": 1.5,
+    "gamma_pos": 0.0,
+    "clip": 0.03,
+    "label_smoothing": 0.02,
+    "dice_weight": 0.25,
+    "tmse_weight": 0.15,
+    "tmse_tau": 4.0,
+    "aux10_weight": 0.30,
+    "aux3_weight": 0.15,
+    "neg_mult": {
+      "Static": 1.25,
+      "Snout-rear_contact": 1.2,
+      "Attack": 1.15,
+      "Group locomotion": 1.15
+    },
+    "sqrt_length_weight": true
+  },
+  "postprocess": {
+    "smooth_windows": {"grooming": 11, "rear_climb": 7},
+    "min_event_frames": 5,
+    "max_gap": 2
+  },
+  "task": "individual",
+  "model": {
+    "name": "local_conformer_v3",
+    "vis_dim": 0,
+    "d_model": 128,
+    "num_layers": 3,
+    "num_heads": 4,
+    "block_size": 64,
+    "kernel_size": 7,
+    "dropout": 0.2,
+    "drop_path": 0.15,
+    "p_vis_drop": 0.15,
+    "p_pose_drop": 0.05
+  }
+}

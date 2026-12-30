@@ -1,0 +1,35 @@
+{
+  "behavior": "Attack",
+  "mouse_ids": [
+    1535,
+    1624
+  ],
+  "participants": [
+    {
+      "role_key": "role_fc6f3cf5442e4a72a3a5e2a81e0ba3ba",
+      "role_name": "Attacker",
+      "track_ids": [
+        1624
+      ]
+    },
+    {
+      "role_key": "role_61606a941c4d4052ad0ef39c31e736fa",
+      "role_name": "Attacked",
+      "track_ids": [
+        1535
+      ]
+    }
+  ],
+  "confidence": "human_confirmed",
+  "frame_range": {
+    "start": 0,
+    "end": 37
+  },
+  "time_range": {
+    "start": 0.0,
+    "end": 1.2680421869488536
+  },
+  "screening_status": "human_confirmed",
+  "requires_review": false,
+  "manual_review_id": "0aaaecb4454e028da01c5853"
+}

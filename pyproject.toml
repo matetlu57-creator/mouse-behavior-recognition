@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mouse-behavior-training"
+version = "0.1.0"
+description = "Mask-aware training scaffold for multi-mouse 2D pose behavior"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "torch>=2.2,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+mouse-behavior = "mouse_behavior.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mouse_behavior*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:.*enable_nested_tensor.*:UserWarning"]
